@@ -1,0 +1,16 @@
+# Secrets. The key never enters the repository.
+.env
+
+# Dependencies
+node_modules/
+
+# Personal intelligence record. Private to the operator, not the repository.
+# If you run the GitHub Actions variant you must remove this line on a PRIVATE fork,
+# because that variant commits briefings back to the repo. See docs/COSTS.md.
+data/
+
+# Editor and local tool configuration, not part of the project
+.claude/
+
+# OS noise
+.DS_Store

@@ -1,0 +1,55 @@
+# OPTIONAL: cloud scheduling via GitHub Actions, for briefings that land at
+# 06:00 whether or not your laptop is awake.
+#
+# Read this before using it:
+#
+# 1. PRIVACY. This workflow commits briefings, the ledger, and the run log
+#    back into the repository. Use it ONLY on a PRIVATE repository (a private
+#    fork or a separate private data repo). On the public repo it would
+#    publish your personal intelligence record to the world.
+# 2. You must remove the "data/" line from .gitignore on that private repo,
+#    or nothing will be committed.
+# 3. Add ANTHROPIC_API_KEY as a repository secret
+#    (Settings, Secrets and variables, Actions).
+# 4. Cost: GitHub Actions is free at this usage level on the free tier.
+#    The API cost is identical to running locally; the budget guard in
+#    doomstadt.config.json still applies because runs.jsonl is committed.
+# 5. Cron below is UTC. 20:00 UTC is 06:00 AEST (Brisbane) the next day.
+#    Adjust if you live elsewhere or daylight saving applies to you.
+#
+# To enable: copy this file to .github/workflows/doomstadt-daily.yml on the
+# private repo. Duplicate with a weekly/monthly cron and command as desired.
+
+name: doomstadt-daily
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: doomstadt-runs
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Run daily briefing
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node bin/doomstadt daily
+      - name: Commit the record
+        run: |
+          git config user.name "doomstadt"
+          git config user.email "doomstadt@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Daily briefing $(date -u +%F)"
+          git push

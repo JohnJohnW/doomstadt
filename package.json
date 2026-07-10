@@ -1,0 +1,27 @@
+{
+  "name": "doomstadt",
+  "version": "0.1.0",
+  "description": "A personal open-source intelligence digest. Certainty is earned.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "doomstadt": "bin/doomstadt"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "daily": "node bin/doomstadt daily",
+    "weekly": "node bin/doomstadt weekly",
+    "monthly": "node bin/doomstadt monthly",
+    "serve": "node bin/doomstadt serve",
+    "demo": "node bin/doomstadt demo",
+    "status": "node bin/doomstadt status",
+    "feeds": "node bin/doomstadt feeds",
+    "lint:voice": "node scripts/lint-voice.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "fast-xml-parser": "^5.9.3"
+  }
+}

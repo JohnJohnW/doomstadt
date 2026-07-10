@@ -1,0 +1,71 @@
+{
+  "masthead": {
+    "title": "DOOMSTADT",
+    "tagline": "Certainty is earned.",
+    "caveat": "PERSONAL INTELLIGENCE DIGEST // NOT AN OFFICIAL PRODUCT"
+  },
+  "focus": [
+    "Australia and the Indo-Pacific: defence, intelligence, foreign policy, alliance management (AUKUS, Quad, Five Eyes)",
+    "Great-power competition: China, Russia, United States posture and signalling",
+    "Intelligence community developments: oversight, tradecraft, declassifications, espionage cases",
+    "Cyber and critical infrastructure threats relevant to Australia"
+  ],
+  "timezone": "Australia/Brisbane",
+  "models": {
+    "daily": "claude-sonnet-5",
+    "weekly": "claude-sonnet-5",
+    "monthly": "claude-opus-4-8"
+  },
+  "search": {
+    "maxSearchesDaily": 8,
+    "maxSearchesWeekly": 5,
+    "maxSearchesMonthly": 6,
+    "maxFetches": 12,
+    "webSearchToolType": "web_search_20260209",
+    "webFetchToolType": "web_fetch_20260209"
+  },
+  "budget": {
+    "monthlyUSD": 15,
+    "note": "Runs are declined once month-to-date estimated spend reaches this ceiling. Override a single run with --force."
+  },
+  "feedback": {
+    "decayDays": 60
+  },
+  "feeds": {
+    "windowHoursDaily": 48,
+    "maxItemsPerSource": 8,
+    "sources": [
+      { "name": "ABC News Australia (Top Stories)", "stance": "wire", "weight": 2, "url": "https://www.abc.net.au/news/feed/51120/rss.xml" },
+      { "name": "BBC World", "stance": "wire", "weight": 2, "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+      { "name": "ASPI The Strategist", "stance": "think-tank", "weight": 3, "url": "https://www.aspistrategist.org.au/feed/" },
+      { "name": "Lowy Institute The Interpreter", "stance": "think-tank", "weight": 3, "url": "https://www.lowyinstitute.org/the-interpreter/rss.xml" },
+      { "name": "War on the Rocks", "stance": "think-tank", "weight": 2, "url": "https://warontherocks.com/feed/" },
+      { "name": "Prime Minister of Australia media", "stance": "allied-official", "weight": 3, "url": "https://www.pm.gov.au/rss.xml" },
+      { "name": "CISA Cybersecurity Advisories", "stance": "allied-official", "weight": 2, "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml" },
+      { "name": "US Department of Defense Releases", "stance": "allied-official", "weight": 2, "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10" },
+      { "name": "TASS (Russian state media)", "stance": "adversary-state-media", "weight": 2, "url": "https://tass.com/rss/v2.xml" },
+      { "name": "Global Times (Chinese state media)", "stance": "adversary-state-media", "weight": 2, "url": "https://www.globaltimes.cn/rss/outbrain.xml" }
+    ],
+    "note": "Feeds fail politely: a dead feed is reported, never fatal. Run 'doomstadt feeds' to check them. Sources without working feeds are still covered through the search guidance below."
+  },
+  "searchGuidance": {
+    "prioritySources": {
+      "allied-official": ["asio.gov.au", "dfat.gov.au", "defence.gov.au", "pm.gov.au", "aph.gov.au", "dni.gov.au", "dni.gov", "state.gov", "defense.gov", "cisa.gov", "cyber.gov.au"],
+      "wire": ["reuters.com", "apnews.com", "abc.net.au", "afr.com"],
+      "think-tank": ["aspistrategist.org.au", "lowyinstitute.org", "rand.org", "csis.org", "rusi.org", "iiss.org"],
+      "adversary-official": ["fmprc.gov.cn", "mfa.gov.cn", "mid.ru", "mod.gov.cn"],
+      "adversary-state-media": ["globaltimes.cn", "xinhuanet.com", "tass.com", "rt.com"]
+    },
+    "note": "These are priorities for the model's search strategy, not hard filters. Adversary sources are read for what is CLAIMED, never laundered as fact."
+  },
+  "schedule": {
+    "daily": "06:00",
+    "weeklyDay": "Monday",
+    "weekly": "06:15",
+    "monthlyDay": 1,
+    "monthly": "06:30"
+  },
+  "server": {
+    "port": 4676
+  }
+}
